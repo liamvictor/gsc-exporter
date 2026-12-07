@@ -163,3 +163,7 @@ By default, the application looks for `config/branding.json`. You can override t
 
 For detailed guides and scenario analysis, see the `resources/` directory or view the [Index](resources/index.html).
 
+## Contributing and Git Workflow
+
+For step-by-step instructions covering both contributors (syncing forks, branching, opening pull requests, and post-merge clean-up) and the project owner (reviewing and merging into upstream), see the [Git Workflow and Pull Requests Guide](resources/git-workflow-and-pull-requests-guide.html).
+
