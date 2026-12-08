@@ -430,6 +430,8 @@ def test_monthly_summary_report_account_wide(mock_service, mocker):
     with open(html_path, 'r', encoding='utf-8') as f:
         html = f.read()
     assert 'GSC Monthly Summary' in html
+    assert 'About These Figures: Data Accuracy and Methodology' in html
+    assert 'Anonymised queries' in html
 
 def test_monthly_summary_report_single_site(mock_service, mocker):
     mock_summary_df = pd.DataFrame([{
@@ -463,6 +465,7 @@ def test_monthly_summary_report_single_site(mock_service, mocker):
     with open(html_path, 'r', encoding='utf-8') as f:
         html = f.read()
     assert 'GSC Monthly Summary for https://www.example.co.uk/' in html
+    assert 'About These Figures: Data Accuracy and Methodology' in html
 
 def test_key_performance_metrics_monthly(mock_service, mocker):
     daily_mock_data = {
