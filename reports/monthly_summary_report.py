@@ -69,7 +69,25 @@ def create_summary_report_html(df, report_title, date_range_str, site_url=None):
     if '# Pages' in report_df.columns: cols.append('# Pages')
     report_df = report_df[cols]
 
-    table_html = report_df.to_html(classes="table table-striped table-hover", index=False, border=0)
+    table_html = report_df.to_html(
+        classes="table table-striped table-hover summary-table",
+        index=False,
+        border=0
+    ).replace('<tr style="text-align: right;">', '<tr>')
+
+    table_styles_html = """
+    <style>
+        .summary-table th,
+        .summary-table td {
+            text-align: left;
+        }
+        .summary-table th:nth-child(n+2),
+        .summary-table td:nth-child(n+2) {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+    """
 
     accuracy_notes_html = """
     <section class="card mt-4 border-secondary-subtle">
@@ -102,7 +120,7 @@ def create_summary_report_html(df, report_title, date_range_str, site_url=None):
         report_name=report_title,
         domain_name=site_url if site_url else "Account Summary", # Use site_url if available, else "Account Summary"
         date_range=date_range_str,
-        main_content=f'<div class="table-responsive">{table_html}</div>{accuracy_notes_html}'
+        main_content=f'{table_styles_html}<div class="table-responsive">{table_html}</div>{accuracy_notes_html}'
     )
 
     return html_output
